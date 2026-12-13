@@ -4,7 +4,7 @@ When can a polynomial encode a pair of numbers without collisions? Over the rati
 
 [Lean statements](FueterPolyaKO/Challenge.lean) · [Proofs](FueterPolyaKO/Solution.lean) · [Comparator](comparator.json) · [Metadata and references](formalization.yaml)
 
-## Four statements checked together
+## Three statements checked together
 
 **Eventual injectivity.** Fix positive integers $a,b$ with $b/a \notin \{1/2,1,2\}$. There exists a natural number $N_0$ depending on the weights such that for every odd natural number $n\ge N_0$ the map
 
@@ -21,8 +21,6 @@ $$
 $$
 
 [Quadratic.lean](FueterPolyaKO/Quadratic.lean) proves `quadratic_pairing_unique` as an identity of polynomials. This is the uniqueness direction of the classical theorem. The module and its dependencies use Mathlib alone.
-
-**A separate splitting lemma.** For $n\ge2$ and nonzero integers $x,u,v$ with $\gcd(x,u,v)=1$ and $x^n=u^n+3v^n$, [Split.lean](FueterPolyaKO/Split.lean) proves `split_three_admissible`. The tuple $(x^n,-u^n,-2v^n,-v^n)$ has nonzero entries, gcd one, sum zero and no vanishing nonempty proper subsum. This works for both parities. The repeated base preserves primitivity, and the 2-adic valuation excludes equality of an absolute $n$th power with twice another nonzero absolute $n$th power.
 
 ## How the proofs work
 
@@ -41,7 +39,7 @@ For sufficiently large $n$, this forces $M=1$. Thus all original powers have the
 [Collision.lean](FueterPolyaKO/Collision.lean) combines finitely many such thresholds.
 
 * In a two-term equality of nonzero absolute weighted powers, repeat one side three times and triple the other. Rigidity forces equality of the weights.
-* For a three-term equality, double the relation and split the singleton side equally. A cross-cancellation would force one weight to be twice the other by the two-term argument. Rigidity then forces the remaining difference to vanish or yields that same forbidden cancellation. This treats the axes without using the separate splitting lemma.
+* For a three-term equality, double the relation and split the singleton side equally. A cross-cancellation would force one weight to be twice the other by the two-term argument. Rigidity then forces the remaining difference to vanish or yields that same forbidden cancellation. This treats collisions on the axes.
 * With four nonzero terms, a vanishing difference forces both differences to vanish. Otherwise the two-term argument excludes cross-cancellation. Rigidity forces opposite powers within each difference, giving a forbidden two-term equality after cancelling two.
 
 Finally, odd powers are strictly increasing on the integers, and the common denominator is nonzero.
@@ -56,7 +54,9 @@ Values at the six lattice points with coordinate sum at most two give integral c
 
 The quadratic theorem goes back to [Fueter and Pólya (1923)](https://ngzh.ch/wp-content/uploads/2024/07/68_14.pdf). Other proofs include those of [Lew and Rosenberg (1978)](https://www.sciencedirect.com/science/article/pii/0022314X78900355) and [Vsemirnov (2001)](https://www.mathnet.ru/eng/aa960). We make no priority claim.
 
-The following additional Mathlib-only reductions build locally and are outside the four Comparator statements. Their hypotheses remain explicit.
+The library also proves an independent splitting lemma, [`split_three_admissible`](FueterPolyaKO/Split.lean), outside the comparison.
+
+The following additional Mathlib-only reductions build locally and are outside the three Comparator statements. Their hypotheses remain explicit.
 
 * [Sector](FueterPolyaKO/Sector.lean) proves `pairing_unique_of_sector` assuming all polynomial packings of angular sectors have degree two.
 * [Reductions](FueterPolyaKO/Reductions.lean) proves `not_onto_nat_of_few_if_below` under a value-counting bound for rational polynomials bounded below on the integer plane.
@@ -72,6 +72,6 @@ lake --wfail build
 lake comparator
 ```
 
-The second command requires a platform with Lake’s sandbox support. The [manual GitHub Actions workflow](.github/workflows/palomar-preflight.yml) runs full mechanical preflight. The Mathlib-only Challenge has four private specification axioms used solely to state comparison targets. Import `FueterPolyaKO.Solution` for the proofs. Its dependency closure excludes Challenge and uses only `propext`, `Classical.choice` and `Quot.sound`. The admissibility definition in Challenge reproduces the [pinned definition](https://github.com/saasom/browkin-brzezinski-n4/blob/5d8cf0c211f3430ee250f956b36c933056b75299/BrowkinN4/Statement.lean).
+The second command requires a platform with Lake’s sandbox support. The [manual GitHub Actions workflow](.github/workflows/palomar-preflight.yml) runs full mechanical preflight. The Mathlib-only Challenge has three private specification axioms used solely to state comparison targets. Import `FueterPolyaKO.Solution` for the proofs. Its dependency closure excludes Challenge and uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 Sigurd Høystad is the author and responsible maintainer. Under Sigurd Høystad’s direction, Gemini Neon and GPT 6.3 Astra contributed to mathematical exploration, Lean proof development, documentation and verification through ChatGPT and OpenAI Codex. [Apache-2.0 license](LICENSE).

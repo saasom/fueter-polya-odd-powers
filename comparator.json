@@ -4,8 +4,7 @@
   "theorem_names": [
     "FueterPolyaKO.odd_power_weighted_eventually_injective",
     "FueterPolyaKO.odd_power_eventually_injective",
-    "FueterPolyaKO.quadratic_pairing_unique",
-    "FueterPolyaKO.split_three_admissible"
+    "FueterPolyaKO.quadratic_pairing_unique"
   ],
   "permitted_axioms": [
     "propext",

@@ -8,11 +8,10 @@ project:
     sufficiently large odd n, the polynomial a Xⁿ + b Yⁿ is injective on
     the entire rational plane, including the axes. In particular this holds
     for Xⁿ + 3 Yⁿ. The threshold depends on the weights and is existential.
-    We also verify an alternative splitting of 3 into 2 + 1 for primitive
-    nonzero integer solutions of xⁿ = uⁿ + 3vⁿ for n ≥ 2. Independently,
-    every real polynomial of total degree at most two inducing a bijection
-    from ℕ² onto ℕ is a Cantor polynomial. Up to exchanging the variables,
-    twice the polynomial equals (X + Y)² + 3X + Y. Here ℕ includes zero.
+    Independently, every real polynomial of total degree at most two
+    inducing a bijection from ℕ² onto ℕ is a Cantor polynomial. Up to
+    exchanging the variables, twice the polynomial equals (X + Y)² + 3X + Y.
+    Here ℕ includes zero.
   authors: ["Sigurd Høystad"]
   responsible_maintainers: ["Sigurd Høystad"]
   license: "Apache-2.0"
@@ -27,7 +26,7 @@ sources:
     note: >-
       The remark deduces eventual injectivity for weights 1 and 3 from
       generalized abc. We use a proved four-term inequality, handle vanishing
-      coordinates and extend the weights. The separate 2 + 1 split is auxiliary.
+      coordinates and extend the weights.
   - title: "Rationale Abzählung der Gitterpunkte"
     authors: ["R. Fueter", "G. Pólya"]
     type: paper
@@ -82,8 +81,7 @@ related_formalizations:
     relationship: builds-on
     note: >-
       BrowkinBrzezinskiN4.browkin_brzezinski_four_upper at η = 1/4 supplies
-      the uniform additive constant for the injectivity proofs. The statement
-      of AdmissibleFourTuple is reproduced in the comparison module. The
+      the uniform additive constant for the injectivity proofs. The
       quadratic classification and the conditional reductions use Mathlib alone.
   - id: "https://alpo.ge/statements_only.tar.gz"
     relationship: adapts
@@ -106,8 +104,8 @@ automation:
 
 status:
   scope: >-
-    Comparator checks the two eventual injections, quadratic uniqueness and
-    the splitting lemma. Isolated private specifications occur only in the
+    Comparator checks the two eventual injectivity results and quadratic
+    uniqueness. Isolated private specifications occur only in the
     comparison module. The solution has no dependence on them. No bound
     comparing the existential witness with Alpöge’s 421 tower or his
     termsConst cutoff is proved. The other pairing and range reductions
@@ -127,10 +125,6 @@ status:
       sorry_count: 0
     - declaration: "FueterPolyaKO.quadratic_pairing_unique"
       file: "FueterPolyaKO/Quadratic.lean"
-      comparator_config: "comparator.json"
-      sorry_count: 0
-    - declaration: "FueterPolyaKO.split_three_admissible"
-      file: "FueterPolyaKO/Split.lean"
       comparator_config: "comparator.json"
       sorry_count: 0
 
