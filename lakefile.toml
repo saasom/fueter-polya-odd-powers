@@ -1,0 +1,21 @@
+name = "FueterPolyaKO"
+version = "1.0.0"
+defaultTargets = ["FueterPolyaKO"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "BrowkinN4"
+git = "https://github.com/saasom/browkin-brzezinski-n4"
+rev = "5d8cf0c211f3430ee250f956b36c933056b75299"
+
+[[lean_lib]]
+name = "FueterPolyaKO"
+globs = ["FueterPolyaKO.+"]
+leanOptions = { warningAsError = true }

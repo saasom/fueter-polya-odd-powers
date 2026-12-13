@@ -1,0 +1,142 @@
+version: "v0.4"
+result_origin: source-based
+
+project:
+  name: "Eventual injectivity of weighted odd powers and the quadratic Fueter–Pólya theorem"
+  description: >-
+    Fix positive integers a and b with b/a outside {1/2, 1, 2}. For all
+    sufficiently large odd n, the polynomial a Xⁿ + b Yⁿ is injective on
+    the entire rational plane, including the axes. In particular this holds
+    for Xⁿ + 3 Yⁿ. The threshold depends on the weights and is existential.
+    We also verify an alternative splitting of 3 into 2 + 1 for primitive
+    nonzero integer solutions of xⁿ = uⁿ + 3vⁿ for n ≥ 2. Independently,
+    every real polynomial of total degree at most two inducing a bijection
+    from ℕ² onto ℕ is a Cantor polynomial. Up to exchanging the variables,
+    twice the polynomial equals (X + Y)² + 3X + Y. Here ℕ includes zero.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Stockage diophantien et hypothèse abc généralisée"
+    authors: ["Gunther Cornelissen"]
+    type: paper
+    relationship: adapts
+    id: "https://doi.org/10.1016/S0764-4442(99)80002-0"
+    location: "C. R. Acad. Sci. Paris Sér. I Math. 328 (1999), no. 1, 3–8, Remarque 10"
+    note: >-
+      The remark deduces eventual injectivity for weights 1 and 3 from
+      generalized abc. We use a proved four-term inequality, handle vanishing
+      coordinates and extend the weights. The separate 2 + 1 split is auxiliary.
+  - title: "Rationale Abzählung der Gitterpunkte"
+    authors: ["R. Fueter", "G. Pólya"]
+    type: paper
+    relationship: independently-proves
+    id: "https://ngzh.ch/wp-content/uploads/2024/07/68_14.pdf"
+    location: "Vierteljahrsschrift der Naturforschenden Gesellschaft in Zürich 68 (1923), 380–386"
+    note: >-
+      Classical uniqueness in degree at most two. We prove this result
+      by integral tangents, finite lattice counting and diagonal comparisons.
+  - title: "Polynomial indexing of integer lattice-points I. General concepts and quadratic polynomials"
+    authors: ["John S. Lew", "Arnold L. Rosenberg"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1016/0022-314X(78)90035-5"
+    location: "Journal of Number Theory 10 (1978), no. 2, 192–214"
+    note: "An earlier treatment of quadratic uniqueness."
+  - title: "Two elementary proofs of the Fueter–Pólya theorem on pairing polynomials"
+    authors: ["M. A. Vsemirnov"]
+    type: paper
+    relationship: background
+    id: "https://www.mathnet.ru/eng/aa960"
+    location: "Algebra i Analiz 13 (2001), no. 5, 1–15. English translation in St. Petersburg Math. J. 13 (2002), no. 5, 705–715."
+    note: "Earlier elementary arguments for the quadratic theorem."
+  - title: "Some remarks on the abc-conjecture"
+    authors: ["J. Browkin", "J. Brzeziński"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1090/S0025-5718-1994-1218341-2"
+    location: "Mathematics of Computation 62 (1994), no. 206, 931–939"
+    note: "The n-conjecture motivates the imported four-term upper bound."
+  - title: "Multivariable polynomial injections on rational numbers"
+    authors: ["Bjorn Poonen"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.4064/aa145-2-2"
+    location: "Acta Arithmetica 145 (2010), no. 2, 123–127, especially Remark 1.7"
+    note: "The polynomial injection problem and the conditional observation of Cornelissen."
+  - title: "FueterPolyaExplicit.lean, FueterPolyaConjecture.lean and PolynomialValues.lean"
+    authors: ["Levent Alpöge"]
+    type: "Lean statements"
+    relationship: adapts
+    id: "https://alpo.ge/statements_only.tar.gz"
+    location: "Statement archive dated 7 December 2026"
+    note: >-
+      We replace the proposed odd-power cutoffs by an existential threshold,
+      treat general weights, and restrict unconditional pairing uniqueness
+      to total degree at most two. The reductions also use the sector and
+      value-counting hypotheses. None of the three full statements is claimed.
+
+related_formalizations:
+  - id: "https://github.com/saasom/browkin-brzezinski-n4/tree/5d8cf0c211f3430ee250f956b36c933056b75299"
+    relationship: builds-on
+    note: >-
+      BrowkinBrzezinskiN4.browkin_brzezinski_four_upper at η = 1/4 supplies
+      the uniform additive constant for the injectivity proofs. The statement
+      of AdmissibleFourTuple is reproduced in the comparison module. The
+      quadratic classification and the conditional reductions use Mathlib alone.
+  - id: "https://alpo.ge/statements_only.tar.gz"
+    relationship: adapts
+    note: "Statement source only. No proof is imported from the archive."
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11C08", "11J97"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT 6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad’s direction, Gemini Neon and GPT 6.3 Astra
+    contributed to mathematical exploration, Lean proof development,
+    documentation and verification through ChatGPT and OpenAI Codex.
+
+status:
+  scope: >-
+    Comparator checks the two eventual injections, quadratic uniqueness and
+    the splitting lemma. Isolated private specifications occur only in the
+    comparison module. The solution has no dependence on them. No bound
+    comparing the existential witness with Alpöge’s 421 tower or his
+    termsConst cutoff is proved. The other pairing and range reductions
+    are conditional and outside the comparison. Priority for the weighted
+    result is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FueterPolyaKO.odd_power_weighted_eventually_injective"
+      file: "FueterPolyaKO/Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FueterPolyaKO.odd_power_eventually_injective"
+      file: "FueterPolyaKO/Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FueterPolyaKO.quadratic_pairing_unique"
+      file: "FueterPolyaKO/Quadratic.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "FueterPolyaKO.split_three_admissible"
+      file: "FueterPolyaKO/Split.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Agent review of statement alignment, proof dependencies, attribution,
+    metadata and mechanical checks. No independent human review, peer review
+    or exhaustive priority search is claimed.
